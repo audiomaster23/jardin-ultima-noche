@@ -61,7 +61,7 @@ Si Git pide usuario/contraseña:
 4. En `Build and deployment`, elige:
    - Source: `Deploy from a branch`
    - Branch: `main`
-   - Folder: `/root`
+   - Folder: `/(root)`
 5. Guarda.
 6. Espera a que GitHub publique el sitio.
 7. El link quedará con este formato:

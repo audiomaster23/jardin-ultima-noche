@@ -1,0 +1,7 @@
+.DS_Store
+*.zip
+outputs/
+RascacielosKong/
+SnakeSocial/
+scores-global.json
+*.log

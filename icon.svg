@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Jardín Última Noche</title>
+  <desc id="desc">Icono con nopal defensor y luna sobre un jardín nocturno.</desc>
+  <rect width="512" height="512" rx="96" fill="#10251f"/>
+  <circle cx="380" cy="118" r="58" fill="#ffd166"/>
+  <path d="M0 356h512v156H0z" fill="#2d4a35"/>
+  <path d="M44 378c78-38 158-38 240 0s150 38 228 0v134H44z" fill="#1f6b45"/>
+  <ellipse cx="252" cy="386" rx="118" ry="26" fill="#0d1715" opacity=".38"/>
+  <g stroke="#263238" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 150c-52 0-78 52-78 118v88c0 48 34 84 78 84s78-36 78-84v-88c0-66-26-118-78-118z" fill="#58c96b"/>
+    <path d="M175 256c-44 0-68 30-68 70v26" fill="none"/>
+    <path d="M329 238c46 0 74 32 74 76v34" fill="none"/>
+    <path d="M175 318c-28 0-48-20-48-48" fill="none"/>
+    <path d="M329 304c34 0 54-22 54-56" fill="none"/>
+  </g>
+  <g fill="#263238">
+    <rect x="218" y="238" width="24" height="34" rx="8"/>
+    <rect x="270" y="238" width="24" height="34" rx="8"/>
+    <path d="M222 322h58c-8 20-48 20-58 0z"/>
+  </g>
+  <g fill="#f3e7c4">
+    <rect x="212" y="178" width="10" height="28" rx="5"/>
+    <rect x="284" y="178" width="10" height="28" rx="5"/>
+    <rect x="246" y="198" width="10" height="28" rx="5"/>
+    <rect x="202" y="304" width="10" height="28" rx="5"/>
+    <rect x="296" y="304" width="10" height="28" rx="5"/>
+  </g>
+</svg>

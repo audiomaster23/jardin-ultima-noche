@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#161026">
+    <title>Jardín Última Noche</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="startScreen" class="screen start-screen" aria-labelledby="gameTitle">
+        <div class="hero-stage" aria-hidden="true">
+          <canvas id="posterCanvas" width="720" height="720"></canvas>
+        </div>
+
+        <div class="start-copy">
+          <p class="eyebrow">Arcade tower defense infinito</p>
+          <h1 id="gameTitle">Jardín Última Noche</h1>
+          <p class="intro">Defiende una azotea mutante, cosecha chispas y aguanta oleadas que se ponen más raras cada ronda.</p>
+
+          <form id="playerForm" class="start-panel" autocomplete="on">
+            <label for="playerName">Nombre para leaderboard</label>
+            <div class="name-row">
+              <input id="playerName" name="playerName" type="text" inputmode="text" autocomplete="nickname" autocapitalize="words" enterkeyhint="go" maxlength="22" placeholder="Tu nombre" required>
+              <button class="primary-button" type="submit">Jugar</button>
+            </div>
+          </form>
+
+          <div class="start-stats" aria-label="Datos importantes">
+            <div><span>Modo</span><strong>Infinito</strong></div>
+            <div><span>Defensas</span><strong>5</strong></div>
+            <div><span>Enemigos</span><strong>5+</strong></div>
+            <div><span>Ranking</span><strong>Local + WiFi</strong></div>
+          </div>
+        </div>
+
+        <aside class="start-dashboard" aria-label="Preparar partida">
+          <section class="dashboard-block">
+            <div class="section-title-row">
+              <h2>Fondo de partida</h2>
+              <span class="mini-badge">Cambia el mood</span>
+            </div>
+            <div id="skinPicker" class="skin-picker" aria-label="Elegir fondo"></div>
+          </section>
+
+          <section class="dashboard-block">
+            <div class="section-title-row">
+              <h2>Leaderboard general</h2>
+              <button id="refreshGlobalButton" type="button" class="text-button">Actualizar</button>
+            </div>
+            <p id="globalStatus" class="panel-copy">Consultando servidor...</p>
+            <ol id="globalScoreList" class="score-list" aria-live="polite"></ol>
+          </section>
+
+          <section class="dashboard-block">
+            <div class="section-title-row">
+              <h2>Leaderboard local</h2>
+              <button id="clearScoresButton" type="button" class="text-button">Limpiar</button>
+            </div>
+            <ol id="scoreList" class="score-list" aria-live="polite"></ol>
+          </section>
+        </aside>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen hidden" aria-labelledby="playTitle">
+        <header class="play-header">
+          <div class="play-brand">
+            <p class="eyebrow">Defensa por carriles</p>
+            <h2 id="playTitle">Jardín Última Noche</h2>
+          </div>
+          <div class="hud" aria-label="Marcadores">
+            <div><span>Jugador</span><strong id="currentPlayer">-</strong></div>
+            <div><span>Score</span><strong id="scoreValue">0</strong></div>
+            <div><span>Ronda</span><strong id="roundValue">1</strong></div>
+            <div><span>Base</span><strong id="baseValue">10</strong></div>
+            <div><span>Energía</span><strong id="energyValue">80</strong></div>
+            <div><span>Carga</span><strong id="loadValue">0/12</strong></div>
+          </div>
+        </header>
+
+        <div class="play-layout">
+          <section class="stage-wrap" aria-label="Tablero de juego">
+            <canvas id="gameCanvas" width="1080" height="720"></canvas>
+            <div id="toast" class="toast hidden" aria-live="polite"></div>
+            <div id="pauseOverlay" class="overlay hidden">
+              <strong>Pausa</strong>
+              <span>El jardín está conteniendo la respiración.</span>
+              <button id="resumeButton" type="button">Continuar</button>
+            </div>
+            <div id="messageOverlay" class="overlay hidden">
+              <strong id="messageTitle">Fin de partida</strong>
+              <span id="messageBody">Score 0</span>
+              <div class="overlay-actions">
+                <button id="restartButton" type="button">Revancha</button>
+                <button id="newPlayerButton" type="button">Cambiar jugador</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="command-deck">
+            <section class="panel-section plant-section">
+              <div class="section-title-row">
+                <h3>Siembra</h3>
+                <button id="pauseButton" type="button" class="icon-button" aria-label="Pausar">II</button>
+              </div>
+              <div id="plantBar" class="plant-bar" aria-label="Defensas disponibles"></div>
+              <div id="selectedInfo" class="selected-info">Toca una defensa y luego una celda. Toca chispas para cosechar energía.</div>
+            </section>
+
+            <section class="panel-section controls-panel">
+              <h3>Acciones</h3>
+              <div class="action-row">
+                <button id="upgradeButton" type="button" class="secondary-button">Mejorar</button>
+                <button id="sellButton" type="button" class="secondary-button">Vender</button>
+              </div>
+              <button id="shareButton" type="button" class="secondary-button">Compartir reto</button>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        navigator.serviceWorker.register("./service-worker.js");
+      }
+    </script>
+  </body>
+</html>

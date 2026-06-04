@@ -1,0 +1,17 @@
+{
+  "name": "Jardín Última Noche",
+  "short_name": "Jardín",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101820",
+  "theme_color": "#10251f",
+  "description": "Tower defense móvil infinito con cinco defensas, energía táctica, fondos seleccionables y leaderboard local.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
